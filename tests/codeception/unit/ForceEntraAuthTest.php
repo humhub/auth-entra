@@ -23,7 +23,7 @@ use yii\web\Response;
 
 class ForceEntraAuthTest extends HumHubDbTestCase
 {
-    private ?string $requestMethod;
+    private ?string $requestMethod = null;
 
     protected function setUp(): void
     {
