@@ -1,0 +1,12 @@
+/vendor/
+/composer.lock
+/docs/superpowers/
+/.playwright-mcp/
+.idea/
+.vscode/
+*.cache
+.phpunit.result.cache
+.php-cs-fixer.cache
+tests/codeception/_output/
+tests/codeception/_support/_generated/*
+!tests/codeception/_support/_generated/.gitignore
