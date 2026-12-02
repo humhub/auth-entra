@@ -18,6 +18,7 @@
         "minVersion": "1.19"
     },
     "screenshots": [
-        "resources/screenshot1.png"
+        "resources/screenshot1.png",
+        "resources/screenshot2.png"
     ]
 }
