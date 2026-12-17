@@ -1,8 +1,8 @@
 Changelog
 =========
 
-1.0.1 (Unreleased)
-------------------
+1.0.1 (December 17, 2026)
+-------------------------
 - Fix: Linking by email only accepts the address of the account, apart from upper and lower case, not one the database only treats as equal (e.g. with accents)
 
 1.0.0 (December 2, 2026)
