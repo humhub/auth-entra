@@ -54,7 +54,9 @@ class EmailLinkService
         }
 
         $user = User::findOne(['email' => $email]);
-        if ($user === null) {
+        // The database collation also finds an address that only looks alike, e.g. user@exämple.com for
+        // user@example.com, which may belong to someone else: only the case of ASCII letters may differ
+        if ($user === null || strtolower((string)$user->email) !== strtolower($email)) {
             return null;
         }
 

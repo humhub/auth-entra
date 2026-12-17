@@ -75,6 +75,24 @@ class EmailLinkServiceTest extends HumHubDbTestCase
         $this->assertSame(0, $this->countEntraLinks());
     }
 
+    public function testEmailInOtherCaseIsLinked(): void
+    {
+        $user = (new EmailLinkService())->link($this->client(['email' => 'User1@Example.COM']));
+
+        $this->assertSame(self::USER1_ID, $user?->id);
+        $this->assertSame([self::OID], $this->linkedOids(self::USER1_ID));
+    }
+
+    /**
+     * The database collation treats the addresses as equal, but they may belong to different people.
+     */
+    public function testLookalikeEmailIsNotLinked(): void
+    {
+        $this->assertNull((new EmailLinkService())->link($this->client(['email' => 'user1@exämple.com'])));
+        $this->assertNull((new EmailLinkService())->link($this->client(['email' => 'üser1@example.com'])));
+        $this->assertSame(0, $this->countEntraLinks());
+    }
+
     public function testUserSourceNotAllowingTheClientIsNotLinked(): void
     {
         $this->assignUserSource(self::USER1_ID, ['allowedAuthClientIds' => ['other']]);
